@@ -7,9 +7,10 @@ export class GithubStore {
     private token: string,
     private owner: string,
     private repo: string,
-    private branch?: string
+    private branch?: string,
+    apiUrl?: string
   ) {
-    this.octokit = new Octokit({ auth: token });
+    this.octokit = new Octokit({ auth: token, ...(apiUrl ? { baseUrl: apiUrl } : {}) });
   }
 
   async resolveBranch(): Promise<string> {

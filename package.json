@@ -4,20 +4,24 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
     "start": "tsx src/cli.ts",
     "sync": "tsx src/cli.ts sync",
     "episode": "tsx src/cli.ts episode",
-    "sync:chroma": "tsx src/chroma-sync.ts",
-    "check": "tsc --noEmit"
+    "sync:vectors": "tsx src/vector-sync-cli.ts",
+    "sync:chroma": "tsx src/vector-sync-cli.ts",
+    "mcp": "tsx src/mcp/main.ts",
+    "mcp:start": "node dist/mcp/main.js",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test test/unit/*.test.ts test/integration/*.test.ts",
+    "test:unit": "node --import tsx --test test/unit/*.test.ts"
   },
   "dependencies": {
-    "@chroma-core/openai": "^0.1.9",
-    "@chroma-core/default-embed": "^0.1.9",
     "@deepgram/sdk": "^3.9.0",
+    "@huggingface/transformers": "3.8.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@octokit/rest": "^21.1.0",
     "@supabase/supabase-js": "^2.49.1",
-    "chromadb": "^3.1.4",
     "dotenv": "^16.4.5",
     "fast-xml-parser": "^4.5.0",
     "slugify": "^1.6.6",
@@ -27,5 +31,8 @@
     "@types/node": "^22.10.2",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

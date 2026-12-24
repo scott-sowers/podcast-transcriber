@@ -140,7 +140,9 @@ export class SupabaseStore {
     }
   }
 
-  async getTranscriptsPendingChromaSync(options?: {
+  // Vector sync state lives in the historical `chroma_*` columns of podcast_transcripts. They keep
+  // their names so the episodes already synced stay synced; no schema change is needed.
+  async getTranscriptsPendingVectorSync(options?: {
     limit?: number;
     podcastSlug?: string;
   }): Promise<TranscriptDbRow[]> {
@@ -209,7 +211,7 @@ export class SupabaseStore {
     return [...nullRows, ...mismatchRows].slice(0, limit);
   }
 
-  async markChromaSynced(rowId: number, values: {
+  async markVectorSynced(rowId: number, values: {
     chromaCollection: string;
     chromaDocumentId: string;
     contentHash: string;
@@ -230,7 +232,7 @@ export class SupabaseStore {
     }
   }
 
-  async markChromaSyncError(rowId: number, message: string): Promise<void> {
+  async markVectorSyncError(rowId: number, message: string): Promise<void> {
     const { error } = await this.client
       .from("podcast_transcripts")
       .update({
